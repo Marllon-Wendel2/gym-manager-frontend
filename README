@@ -1,0 +1,69 @@
+# 🏋️ SoloGym App - Frontend
+
+[![Expo](https://img.shields.io/badge/Expo-SDK%2056-black?logo=expo)](https://expo.dev)
+[![React Native](https://img.shields.io/badge/React%20Native-0.76-blue?logo=react)](https://reactnative.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Aplicativo mobile para gestão de academia individual, onde clientes reservam horários de 1 hora para treinar sozinhos.
+
+## 📱 Funcionalidades
+
+### 🔐 Autenticação
+- ✅ Login com email e senha
+- ✅ Cadastro de novos usuários
+- ✅ Persistência de sessão (AsyncStorage)
+- ✅ Logout
+
+### 📅 Calendário de Horários
+- ✅ Visualização semanal de horários
+- ✅ Navegação entre semanas
+- ✅ Cores indicativas:
+  - 🟢 Verde: Horário disponível
+  - 🔴 Vermelho: Horário reservado
+  - ⚫ Preto: Horário bloqueado (admin)
+- ✅ Reserva de horários com 1 clique
+
+### 📝 Minhas Reservas
+- ✅ Lista de todas reservas ativas
+- ✅ Cancelamento de reservas
+- ✅ Pull-to-refresh para atualizar
+- ✅ Detalhes de data e horário
+
+### 👤 Perfil
+- ✅ Visualização de dados do usuário
+- ✅ Logout
+- ✅ Exibição da role (ADMIN/CLIENTE)
+
+### 🛡️ Admin (apenas usuários ADMIN)
+- ✅ Visualizar todos usuários cadastrados
+- ✅ Bloquear horários específicos
+- ✅ Bloquear dias inteiros (feriados)
+- ✅ Visualizar todas reservas do sistema
+
+## 🛠️ Tecnologias
+
+| Tecnologia | Versão | Uso |
+|------------|--------|-----|
+| React Native | 0.76 | Framework mobile |
+| Expo | SDK 56 | Desenvolvimento e build |
+| TypeScript | 5.0 | Tipagem estática |
+| Axios | 1.7 | Requisições HTTP |
+| React Navigation | 6.x | Navegação |
+| AsyncStorage | 1.19 | Persistência local |
+| date-fns | 3.6 | Manipulação de datas |
+
+## 📦 Pré-requisitos
+
+- Node.js 18+
+- npm ou yarn
+- Expo CLI
+- Expo Go app no celular (para teste)
+
+## 🚀 Como executar
+
+### 1️⃣ Clone o repositório
+
+```bash
+git clone https://github.com/seu-usuario/gym-frontend.git
+cd gym-frontend
