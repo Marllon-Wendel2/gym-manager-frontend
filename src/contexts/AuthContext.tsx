@@ -73,12 +73,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async () => {
     try {
+      console.log('🔄 Executando logout...');
+      
+      // Remover cada item individualmente
       await AsyncStorage.removeItem(STORAGE_KEYS.TOKEN);
       await AsyncStorage.removeItem(STORAGE_KEYS.USER);
+      
+      // Limpar estado
       setToken(null);
       setUser(null);
+      
+      console.log('✅ Logout realizado com sucesso');
     } catch (error) {
-      console.error('Erro ao fazer logout:', error);
+      console.error('❌ Erro ao fazer logout:', error);
     }
   }, []);
 

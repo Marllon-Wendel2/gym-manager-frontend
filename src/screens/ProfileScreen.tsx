@@ -32,7 +32,7 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Perfil" />
+      <Header title='Sua conta'/>
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.avatarContainer}>

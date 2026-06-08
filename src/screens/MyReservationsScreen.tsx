@@ -145,7 +145,7 @@ export default function MyReservationsScreen() {
   if (loading) {
     return (
       <View style={styles.container}>
-        <Header title="Minhas Reservas" />
+        <Header title='MINHAS RESERVAS'/>
         <LoadingSpinner message="Carregando reservas..." />
       </View>
     );
@@ -153,7 +153,7 @@ export default function MyReservationsScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Minhas Reservas" />
+      <Header title='MINHAS RESERVAS'/>
 
       <FlatList
         data={reservations}

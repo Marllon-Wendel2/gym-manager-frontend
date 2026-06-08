@@ -80,7 +80,7 @@ export default function CalendarScreen() {
 
   return (
     <View style={styles.container}>
-      <Header title="Calendário" />
+      <Header title='CALENÁRIO'/>
 
       <ScrollView style={styles.content} contentContainerStyle={styles.contentContainer}>
         <View style={styles.weekNavigation}>

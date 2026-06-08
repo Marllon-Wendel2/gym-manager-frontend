@@ -27,7 +27,7 @@ function TabNavigator() {
           borderTopColor: Colors.border,
           paddingBottom: 8,
           paddingTop: 8,
-          height: 60,
+          height: 70,
         },
         tabBarLabelStyle: {
           fontSize: 12,
