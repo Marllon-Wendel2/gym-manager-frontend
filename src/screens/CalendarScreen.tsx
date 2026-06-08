@@ -20,7 +20,7 @@ export default function CalendarScreen() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [weekDays, setWeekDays] = useState<Date[]>([]);
-  const [schedules, setSchedules] = useState<DaySchedule[]>([]);
+  const [calendarDays, setCalendarDays] = useState<DaySchedule[]>([]);
   const [loading, setLoading] = useState(true);
   const [reserving, setReserving] = useState<string | null>(null);
 
@@ -32,7 +32,7 @@ export default function CalendarScreen() {
     try {
       setLoading(true);
       const response = await schedulesApi.getCalendar();
-      setSchedules(response.schedules);
+      setCalendarDays(response.days);
     } catch (error: unknown) {
       const message =
         error instanceof Error ? error.message : 'Erro ao carregar calendário';
@@ -73,7 +73,7 @@ export default function CalendarScreen() {
 
   const getSelectedDaySchedule = (): DaySchedule | undefined => {
     const dateStr = selectedDate.toISOString().split('T')[0];
-    return schedules.find((s) => s.date === dateStr);
+    return calendarDays.find((d) => d.date === dateStr);
   };
 
   const selectedSchedule = getSelectedDaySchedule();
@@ -109,12 +109,13 @@ export default function CalendarScreen() {
             <Text style={styles.dayTitle}>
               Horários para {formatDateBR(selectedDate)}
             </Text>
-            {selectedSchedule.slots.length > 0 ? (
-              selectedSchedule.slots.map((slot) => (
+            {selectedSchedule.hours.length > 0 ? (
+              selectedSchedule.hours.map((hourSlot) => (
                 <ScheduleCard
-                  key={slot.id}
-                  slot={slot}
+                  key={hourSlot.scheduleId}
+                  hour={hourSlot}
                   onReserve={handleReserve}
+                  isLoading={reserving === hourSlot.scheduleId}
                 />
               ))
             ) : (

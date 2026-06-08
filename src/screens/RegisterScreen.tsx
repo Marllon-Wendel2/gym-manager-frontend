@@ -218,9 +218,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: Colors.textSecondary,
   },
-  form: {
-    gap: 8,
-  },
+  form: {},
   footer: {
     marginTop: 24,
     alignItems: 'center',

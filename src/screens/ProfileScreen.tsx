@@ -21,10 +21,10 @@ export default function ProfileScreen() {
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'admin':
+      case 'ADMIN':
         return 'Administrador';
-      case 'user':
-        return 'Usuário';
+      case 'CLIENTE':
+        return 'Cliente';
       default:
         return role;
     }
@@ -70,7 +70,7 @@ export default function ProfileScreen() {
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Função</Text>
             <Text style={styles.infoValue}>
-              {getRoleLabel(user?.role || 'user')}
+              {getRoleLabel(user?.role || 'CLIENTE')}
             </Text>
           </View>
         </View>
@@ -128,11 +128,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     marginBottom: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
     elevation: 1,
+    boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
   },
   infoRow: {
     flexDirection: 'row',

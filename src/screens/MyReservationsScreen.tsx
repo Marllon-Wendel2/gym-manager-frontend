@@ -13,7 +13,7 @@ import { Header } from '../components/Header';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { reservationsApi } from '../services/api';
 import { Reservation } from '../types';
-import { formatDateBR } from '../utils/dateUtils';
+import { formatDateBR, formatHour } from '../utils/dateUtils';
 import { Colors } from '../contexts/ThemeContext';
 
 export default function MyReservationsScreen() {
@@ -77,11 +77,11 @@ export default function MyReservationsScreen() {
 
   const getStatusColor = (status: Reservation['status']) => {
     switch (status) {
-      case 'active':
+      case 'ATIVA':
         return Colors.success;
-      case 'cancelled':
+      case 'CANCELADA':
         return Colors.error;
-      case 'completed':
+      case 'CONCLUIDA':
         return Colors.textSecondary;
       default:
         return Colors.textSecondary;
@@ -90,11 +90,11 @@ export default function MyReservationsScreen() {
 
   const getStatusLabel = (status: Reservation['status']) => {
     switch (status) {
-      case 'active':
+      case 'ATIVA':
         return 'Ativa';
-      case 'cancelled':
+      case 'CANCELADA':
         return 'Cancelada';
-      case 'completed':
+      case 'CONCLUIDA':
         return 'Concluída';
       default:
         return status;
@@ -104,7 +104,9 @@ export default function MyReservationsScreen() {
   const renderReservation = ({ item }: { item: Reservation }) => (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
-        <Text style={styles.cardDate}>{formatDateBR(item.date)}</Text>
+        <Text style={styles.cardDate}>
+          {item.schedule ? formatDateBR(item.schedule.date) : '-'}
+        </Text>
         <View
           style={[
             styles.statusBadge,
@@ -120,11 +122,13 @@ export default function MyReservationsScreen() {
       </View>
 
       <View style={styles.cardBody}>
-        <Text style={styles.cardTime}>Horário: {item.time}</Text>
+        <Text style={styles.cardTime}>
+          Horário: {item.schedule ? formatHour(item.schedule.hour) : '-'}
+        </Text>
         <Text style={styles.cardId}>Reserva #{item.id.slice(0, 8)}</Text>
       </View>
 
-      {item.status === 'active' && (
+      {item.status === 'ATIVA' && (
         <TouchableOpacity
           style={styles.cancelButton}
           onPress={() => handleCancel(item)}
@@ -186,11 +190,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
     elevation: 1,
+    boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
   },
   cardHeader: {
     flexDirection: 'row',

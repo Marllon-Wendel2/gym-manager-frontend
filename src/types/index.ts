@@ -3,8 +3,9 @@ export interface User {
   email: string;
   name: string;
   phone?: string;
-  role: 'user' | 'admin';
+  role: 'ADMIN' | 'CLIENTE';  // ← maiúsculas como no backend
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface AuthResponse {
@@ -24,37 +25,48 @@ export interface RegisterData {
   phone?: string;
 }
 
-export interface ScheduleTimeSlot {
-  id: string;
-  time: string;
-  available: boolean;
-  isBlocked: boolean;
-  hasReservation: boolean;
+export interface HourSlot {
+  hour: number;              // ← hora (6, 7, 8...)
+  scheduleId: string;        // ← ID do schedule
+  isAvailable: boolean;      // ← pode reservar?
+  isBlocked: boolean;        // ← admin bloqueou?
+  isBooked: boolean;         // ← já reservado?
+  reservationId?: string;    // ← ID da reserva se existir
 }
 
 export interface DaySchedule {
-  date: string;
-  dayOfWeek: string;
-  slots: ScheduleTimeSlot[];
+  date: string;              // ← YYYY-MM-DD
+  isFullyBlocked: boolean;   // ← dia todo bloqueado?
+  hours: HourSlot[];         // ← array de horários
 }
 
 export interface CalendarResponse {
-  schedules: DaySchedule[];
-  currentWeekStart: string;
-  currentWeekEnd: string;
+  success: boolean;
+  startDate: string;
+  endDate: string;
+  days: DaySchedule[];
 }
 
+// ⭐ Reserva (conforme backend)
 export interface Reservation {
   id: string;
-  scheduleId: string;
   userId: string;
-  date: string;
-  time: string;
-  status: 'active' | 'cancelled' | 'completed';
-  createdAt: string;
+  scheduleId: string;
+  status: 'ATIVA' | 'CANCELADA' | 'CONCLUIDA';
+  reservedAt: string;
+  canceledAt?: string;
+  canceledBy?: string;
+  schedule?: {
+    id: string;
+    date: string;
+    hour: number;
+    isBlocked: boolean;
+    isBooked: boolean;
+  };
 }
 
 export interface ApiError {
   message: string;
   statusCode: number;
+  error?: string;
 }

@@ -57,3 +57,7 @@ export const formatRelativeDay = (date: Date): string => {
   if (isToday(date)) return 'Hoje';
   return getDayName(date);
 };
+
+export const formatHour = (hour: number): string => {
+  return `${String(hour).padStart(2, '0')}:00`;
+};
